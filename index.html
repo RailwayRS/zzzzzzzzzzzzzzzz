@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Клуб настолок КУБИК - брось вызов скуке</title>
+<style>
+/* Сброс отступов и настройка коробки */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* Цветовая палитра: тёмный фон, фиолетовый и жёлтый акценты */
+:root {
+  --bg:#0d0d15;
+  --card:#181824;
+  --purple:#9d5cff;
+  --yellow:#ffd23f;
+  --text:#e8e6f0;
+  --muted:#9a97ad;
+}
+
+body {
+  font-family:'Segoe UI',Tahoma,Verdana,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* Контейнер для центрирования контента */
+.container { max-width:1100px; margin:0 auto; padding:0 20px; }
+
+/* Шапка: логотип и меню */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background:rgba(13,13,21,.9);
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid rgba(157,92,255,.2);
+}
+.logo { font-size:1.6rem; font-weight:800; color:var(--yellow); letter-spacing:2px; }
+.logo span { color:var(--purple); }
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  margin-left:24px;
+  font-weight:600;
+  transition:color .2s;
+}
+nav a:hover { color:var(--yellow); }
+
+/* Главный экран: заголовок, слоган, кнопка и картинка */
+.hero {
+  display:flex;
+  align-items:center;
+  gap:40px;
+  padding:60px 40px;
+}
+.hero-text { flex:1; }
+.hero-text h1 { font-size:2.8rem; line-height:1.2; margin-bottom:12px; }
+.hero-text h1 span { color:var(--purple); }
+.slogan {
+  font-size:1.3rem;
+  color:var(--yellow);
+  font-weight:700;
+  text-transform:lowercase;
+  margin-bottom:28px;
+}
+.hero-img {
+  width:42%;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(157,92,255,.25);
+}
+
+/* Кнопки: основная и контурная */
+.btn {
+  display:inline-block;
+  background:var(--yellow);
+  color:#111;
+  padding:14px 34px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:700;
+  transition:transform .2s, box-shadow .2s;
+}
+.btn:hover { transform:scale(1.06); box-shadow:0 0 24px rgba(255,210,63,.5); }
+.btn-outline {
+  display:inline-block;
+  border:2px solid var(--purple);
+  color:var(--purple);
+  padding:12px 28px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:700;
+  transition:background .2s, color .2s;
+}
+.btn-outline:hover { background:var(--purple); color:#fff; }
+
+/* Общие стили секций */
+.section { padding:60px 40px; }
+.section h2 {
+  text-align:center;
+  font-size:2.2rem;
+  color:var(--yellow);
+  margin-bottom:36px;
+}
+.cards {
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* Карточки преимуществ и отзывов */
+.card {
+  background:var(--card);
+  border-radius:18px;
+  padding:28px;
+  flex:1;
+  min-width:260px;
+  max-width:340px;
+  transition:transform .2s, box-shadow .2s;
+  border:1px solid transparent;
+}
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 8px 28px rgba(157,92,255,.3);
+  border-color:var(--purple);
+}
+.card h3 { color:var(--purple); margin-bottom:10px; font-size:1.2rem; }
+.card p { color:var(--muted); font-size:.95rem; }
+
+/* Карточки тарифов */
+.price-card { text-align:center; }
+.price-card .price {
+  font-size:2rem;
+  font-weight:800;
+  color:var(--yellow);
+  margin:14px 0;
+}
+.price-card ul { list-style:none; margin-bottom:20px; color:var(--muted); }
+.price-card li { padding:4px 0; }
+
+/* Отзывы: стилизация цитаты и автора */
+.review p { font-style:italic; color:var(--text); margin-bottom:14px; }
+.review .author { color:var(--yellow); font-weight:600; font-style:normal; }
+
+/* Подвал: контакты, соцсети, копирайт */
+footer {
+  background:var(--card);
+  padding:36px 40px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+  border-top:1px solid rgba(157,92,255,.2);
+}
+footer h4 { color:var(--yellow); margin-bottom:8px; }
+footer p, footer a { color:var(--muted); text-decoration:none; display:block; }
+footer a:hover { color:var(--purple); }
+.copyright { width:100%; text-align:center; color:var(--muted); font-size:.85rem; margin-top:16px; }
+
+/* Адаптивность для узких экранов */
+@media (max-width:768px) {
+  .hero { flex-direction:column; text-align:center; }
+  .hero-img { width:100%; }
+  header { flex-direction:column; gap:12px; }
+  nav a { margin:0 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Шапка: логотип и навигация из трёх пунктов -->
+<header>
+  <div class="logo">КУБИК</div>
+  <nav>
+    <a href="#why">Почему мы</a>
+    <a href="#prices">Цены</a>
+    <a href="#reviews">Отзывы</a>
+  </nav>
+</header>
+
+<!-- Главный экран: крупный заголовок, слоган, кнопка и картинка -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Клуб настолок <span>КУБИК</span></h1>
+    <p class="slogan">брось вызов скуке</p>
+    <a href="#" class="btn">Оставить заявку</a>
+  </div>
+  <img src="table.jpeg" alt="Игровой вечер в клубе настолок КУБИК" class="hero-img">
+</section>
+
+<!-- Блок «Почему мы»: три карточки преимуществ -->
+<section id="why" class="section">
+  <h2>Почему мы</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Библиотека 300+ игр</h3>
+      <p>От классических монополий до редких гиковских стратегий. Найди свою любимую игру или попробуй что-то новое каждый визит.</p>
+    </div>
+    <div class="card">
+      <h3>Гейм-мастера объясняют правила</h3>
+      <p>Не нужно читать талмуды правил. Наши мастера за 5 минут введут тебя в игру, и ты сразу начнёшь побеждать.</p>
+    </div>
+    <div class="card">
+      <h3>Турниры по выходным</h3>
+      <p>Каждую субботу и воскресенье проводим соревнования с призами. Докажи, что ты лучший в Каркассоне или Манчкине.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Блок «Цены»: три тарифа с кнопками -->
+<section id="prices" class="section">
+  <h2>Цены</h2>
+  <div class="cards">
+    <div class="card price-card">
+      <h3>Разовый визит</h3>
+      <div class="price">300 ₽</div>
+      <ul>
+        <li>3 часа игры</li>
+        <li>Любая игра из библиотеки</li>
+        <li>Чай и печеньки</li>
+      </ul>
+      <a href="#" class="btn-outline">Выбрать</a>
+    </div>
+    <div class="card price-card">
+      <h3>Абонемент на месяц</h3>
+      <div class="price">1500 ₽</div>
+      <ul>
+        <li>8 визитов</li>
+        <li>Бронь стола заранее</li>
+        <li>Скидка на турниры 20%</li>
+      </ul>
+      <a href="#" class="btn-outline">Выбрать</a>
+    </div>
+    <div class="card price-card">
+      <h3>Безлимит + турниры</h3>
+      <div class="price">2500 ₽</div>
+      <ul>
+        <li>Безлимитный вход</li>
+        <li>Все турниры включены</li>
+        <li>Приоритет на новые игры</li>
+      </ul>
+      <a href="#" class="btn-outline">Выбрать</a>
+    </div>
+  </div>
+</section>
+
+<!-- Блок «Отзывы»: два выдуманных отзыва от аудитории -->
+<section id="reviews" class="section">
+  <h2>Отзывы</h2>
+  <div class="cards">
+    <div class="card review">
+      <p>«Раньше думал, что настолки это скучно. Пришёл в КУБИК, и теперь каждые выходные здесь. Гейм-мастер объяснил правила новой стратегии за 5 минут, и мы сразу втянулись!»</p>
+      <div class="author">Максим, 16 лет</div>
+    </div>
+    <div class="card review">
+      <p>«Идеальное место, чтобы собраться с одногруппниками после пар. Атмосфера огонь, игр море, а на турнире по Манчкину я выиграла настолку в подарок!»</p>
+      <div class="author">Алина, 19 лет</div>
+    </div>
+  </div>
+</section>
+
+<!-- Подвал: контакты, соцсети и копирайт -->
+<footer>
+  <div>
+    <h4>Контакты</h4>
+    <p>г. Сочи, ул. Игровая, 42</p>
+    <p>+7 (900) 123-45-67</p>
+    <p>hello@kubik.club</p>
+  </div>
+  <div>
+    <h4>Соцсети</h4>
+    <a href="#">ВКонтакте</a>
+    <a href="#">Telegram</a>
+  </div>
+  <div>
+    <h4>Режим работы</h4>
+    <p>Пн-Пт: 16:00 - 22:00</p>
+    <p>Сб-Вс: 12:00 - 23:00</p>
+  </div>
+  <div class="copyright">© 2026 Клуб настолок КУБИК. Все права защищены.</div>
+</footer>
+
+</body>
+</html>
